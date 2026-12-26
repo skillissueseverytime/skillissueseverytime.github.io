@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Shukla, AI and backend developer</title>
+<meta name="description" content="Yash Shukla builds retrieval systems and backends in Python. Projects, experience and resume.">
+<meta property="og:title" content="Yash Shukla, AI and backend developer">
+<meta property="og:description" content="Scroll to run a search on my resume.">
+<meta name="theme-color" content="#1a5244">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a5244'/%3E%3Cpath d='M7 8h18v6H7z' fill='%23fff'/%3E%3Cpath d='M7 18h18v6H7z' fill='%23ffe04a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..600&family=Old+Standard+TT:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header>
+  <a class="name" href="#top">Yash Shukla</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a class="wide" href="#experience">Experience</a>
+    <a class="wide" href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a href="resume.pdf">Resume</a>
+  </nav>
+</header>
+
+<main>
+<section class="search mat" id="top">
+  <div class="stage">
+    <div class="steps">
+      <div class="step on">
+        <h1>Yash Shukla builds AI that looks it up before it answers</h1>
+        <p>Computer engineering student at LNMIIT, Jaipur. Interned in AI/ML at Zyvox Automations in 2026. Looking for a software or machine learning role.</p>
+        <p class="actions"><a class="button" href="resume.pdf">Open resume</a><a class="button quiet" href="mailto:yashysshukla@gmail.com">Email me</a></p>
+      </div>
+      <div class="step moving">
+        <h2>Cut the resume into chunks</h2>
+        <p>A model can’t search a whole document well. Small pieces, each about one thing, are easier to find.</p>
+      </div>
+      <div class="step moving">
+        <h2>Put related chunks together</h2>
+        <p>Each chunk gets a position based on its meaning, so work on similar things ends up side by side.</p>
+      </div>
+      <div class="step ask">
+        <h2>Ask it something</h2>
+        <div class="questions" role="group" aria-label="Questions">
+          <button type="button" aria-pressed="true">Has Yash built RAG end to end?</button>
+          <button type="button" aria-pressed="false">Can Yash build a backend?</button>
+          <button type="button" aria-pressed="false">How strong is the problem solving?</button>
+        </div>
+        <p class="answer" aria-live="polite">Yes, twice. LawyerUp answers Indian legal questions from retrieved court judgments [1][2]. At Zyvox, a hybrid RAG pipeline matched patients with doctors and checked PostgreSQL live [3].</p>
+      </div>
+    </div>
+
+    <div class="sheet" role="group" aria-label="Resume excerpts">
+      <div class="chunk head" data-group="3"><p><b>Yash Shukla</b> <span>Jaipur, Rajasthan</span></p></div>
+      <div class="chunk" data-group="3"><p><span><b>LNMIIT Jaipur.</b> B.Tech in Communication and Computer Engineering, 2024 to present</span></p></div>
+      <div class="chunk" data-group="1" id="zyvox-backend"><p><span><b>Zyvox Automations.</b> Backend for a patient appointment system with speech-to-text, LLM routing, PostgreSQL and Calendar APIs</span></p></div>
+      <div class="chunk hit" data-group="0" id="zyvox-rag"><p><span><b>Zyvox Automations.</b> Hybrid RAG pipeline with multi-LLM routing, FAISS retrieval and live PostgreSQL verification</span></p></div>
+      <div class="chunk hit" data-group="0" id="law-app"><p><span><b>LawyerUp.</b> RAG application for Indian legal assistance using LangChain, vector embeddings and Groq LLMs</span></p></div>
+      <div class="chunk hit" data-group="0" id="law-pipeline"><p><span><b>LawyerUp.</b> Ingestion and semantic retrieval pipeline for legal judgments, with grounded responses</span></p></div>
+      <div class="chunk" data-group="1" id="chat-socket"><p><span><b>AnonChat.</b> Real-time anonymous chat on FastAPI and WebSockets with dynamic matchmaking</span></p></div>
+      <div class="chunk" data-group="1" id="chat-api"><p><span><b>AnonChat.</b> REST APIs and a karma-based moderation system for community safety</span></p></div>
+      <div class="chunk" data-group="2" id="leetcode"><p><span><b>LeetCode.</b> 500+ problems solved across graphs, dynamic programming and trees</span></p></div>
+      <div class="chunk" data-group="2" id="codechef"><p><span><b>CodeChef.</b> Global rank 882 in Starters 218, out of 18,000+ participants</span></p></div>
+      <div class="chunk" data-group="2" id="codeforces"><p><span><b>Codeforces.</b> Reached Pupil, with 150+ problems solved over 30+ contests</span></p></div>
+      <div class="chunk" data-group="2"><p><span><b>LNM Hacks 8.0.</b> Finalist, top 10 of 150+ teams</span></p></div>
+      <div class="chunk" data-group="0"><p><span><b>Machine learning.</b> PyTorch, TensorFlow, Keras, OpenCV, Hugging Face</span></p></div>
+      <div class="chunk" data-group="3"><p><span><b>BloodConnect.</b> Team leader, organizing blood donation drives</span></p></div>
+    </div>
+
+    <div class="groups" aria-hidden="true"><span>AI and retrieval</span><span>Backend</span><span>Problem solving</span><span>Background</span></div>
+    <p class="hint" aria-hidden="true">Scroll to run a search on my resume</p>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <h2>Projects</h2>
+
+  <article class="project">
+    <div class="about">
+      <h3>LawyerUp</h3>
+      <p>A legal assistant for Indian law. It finds relevant Supreme Court judgments first, then writes advice grounded in them. Before it advises, it asks clarifying questions the way a defense lawyer would.</p>
+      <dl>
+        <div><dt>Case data indexed</dt><dd>About 3.7 GB</dd></div>
+        <div><dt>Clarifying questions</dt><dd>2 to 5 rounds</dd></div>
+        <div><dt>Built with</dt><dd>Python, LangChain, ChromaDB, Groq, FastAPI</dd></div>
+      </dl>
+      <a class="more" href="https://github.com/skillissueseverytime/miniproj">LawyerUp on GitHub</a>
+    </div>
+    <figure class="cases">
+      <p class="asked">Can I be kept in jail until my trial?</p>
+      <ul>
+        <li>Kesavananda Bharati vs State of Kerala <span>1973</span></li>
+        <li class="found"><div><mark class="hl">State of Rajasthan vs Balchand</mark> <span>1977</span></div><q>bail, not jail</q></li>
+        <li>Maneka Gandhi vs Union of India <span>1978</span></li>
+        <li>Justice K.S. Puttaswamy vs Union of India <span>2017</span></li>
+        <li>Navtej Singh Johar vs Union of India <span>2018</span></li>
+      </ul>
+      <figcaption>An illustration, using the five sample judgments in the repo</figcaption>
+    </figure>
+  </article>
+
+  <article class="project flip">
+    <div class="about">
+      <h3>AnonChat</h3>
+      <p>Anonymous one-to-one chat in real time. A queue pairs strangers, WebSockets carry messages both ways, and karma keeps abuse in check. Messages are never stored.</p>
+      <dl>
+        <div><dt>Personal details asked for</dt><dd>No name, email or phone</dd></div>
+        <div><dt>Built with</dt><dd>FastAPI, WebSockets, TypeScript, REST</dd></div>
+      </dl>
+      <a class="more" href="https://github.com/skillissueseverytime/AnonChat">AnonChat on GitHub</a>
+    </div>
+    <figure class="chat">
+      <div class="panes">
+        <div class="pane">
+          <h4>Stranger A</h4>
+          <ol><li class="mine">hey, where are you from?</li><li>jaipur, you?</li><li class="mine">same city, small world</li></ol>
+          <form><input aria-label="Message as Stranger A" placeholder="Type as A" maxlength="80" autocomplete="off"><button>Send</button></form>
+        </div>
+        <div class="pane">
+          <h4>Stranger B</h4>
+          <ol><li>hey, where are you from?</li><li class="mine">jaipur, you?</li><li>same city, small world</li></ol>
+          <form><input aria-label="Message as Stranger B" placeholder="Type as B" maxlength="80" autocomplete="off"><button>Send</button></form>
+        </div>
+      </div>
+      <figcaption>Try it. This demo runs only on this page and sends nothing</figcaption>
+    </figure>
+  </article>
+
+  <h3 class="also">Also built</h3>
+  <ul class="small">
+    <li><a href="https://github.com/skillissueseverytime/PulmoNet">PulmoNet</a><p>A PyTorch network that sorts chest X-rays into normal, pneumonia and tuberculosis. 74% accuracy on 2,569 test images.</p></li>
+    <li><a href="https://github.com/skillissueseverytime/Song-recommender">Song recommender</a><p>Finds the ten closest songs among about 62,000 by comparing nine audio features. Handles misspelled titles.</p></li>
+  </ul>
+</section>
+
+<section class="experience" id="experience">
+  <h2>From a spoken request to a booked doctor</h2>
+  <p class="lead">AI/ML intern at Zyvox Automations, remote, May to July 2026. I developed the backend for a patient appointment system.</p>
+  <ol class="route">
+    <li><h3>Speech to text</h3><p>The patient’s words become a written request</p></li>
+    <li><h3>LLM routing</h3><p>The request goes to the model suited to it</p></li>
+    <li><h3>FAISS retrieval</h3><p>Matching doctors are found by meaning</p></li>
+    <li><h3>PostgreSQL check</h3><p>Matches are verified against live records</p></li>
+    <li><h3>Calendar</h3><p>The appointment is scheduled</p></li>
+  </ol>
+</section>
+
+<section class="solving">
+  <div class="count">
+    <h2><strong>500+</strong> LeetCode problems solved</h2>
+    <div class="split" aria-hidden="true"><i style="flex:133"></i><i style="flex:300"></i><i style="flex:70"></i></div>
+    <ul class="levels"><li style="flex:133">133 easy</li><li style="flex:300">300 medium</li><li style="flex:70">70 hard</li></ul>
+  </div>
+  <ul class="ranks">
+    <li><a href="https://www.codechef.com/users/yashysshukla">CodeChef</a><b>Rank 882</b><span>globally in <a href="https://www.codechef.com/START218">Starters 218</a>, out of 18,000+. Peak rating 1518</span></li>
+    <li><a href="https://codeforces.com/profile/sKILLiSSUESeVERYTIME">Codeforces</a><b>Pupil</b><span>at a peak rating of 1211, over 30+ contests</span></li>
+    <li><span class="where">LNM Hacks 8.0</span><b>Top 10</b><span>finalist among 150+ teams</span></li>
+  </ul>
+</section>
+
+<section class="skills" id="skills">
+  <h2>Skills</h2>
+  <dl class="rows">
+    <div><dt>Languages</dt><dd>C/C++, Python, Java, SQL</dd></div>
+    <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, Keras, OpenCV, Hugging Face, Scikit-learn</dd></div>
+    <div><dt>Language and data</dt><dd>LangChain, Sentence Transformers, NLP, NumPy, Pandas, Matplotlib</dd></div>
+    <div><dt>Web and apps</dt><dd>FastAPI, React, Streamlit, PostgreSQL</dd></div>
+    <div><dt>Tools</dt><dd>Git, GitHub, Linux, VS Code</dd></div>
+    <div><dt>Foundations</dt><dd>Data structures and algorithms, OOP, operating systems, networks, DBMS</dd></div>
+  </dl>
+
+  <h2>Education and volunteering</h2>
+  <dl class="rows">
+    <div><dt>2024 to present</dt><dd><b>The LNM Institute of Information Technology, Jaipur</b>B.Tech in Communication and Computer Engineering</dd></div>
+    <div><dt>2024 to present</dt><dd><b>BloodConnect, team leader</b>Organizing blood donation drives and handling emergency blood requests</dd></div>
+    <div><dt>2022 to 2023</dt><dd><b>I.G.M. Public Senior Secondary School, Jaipur</b>Class XII</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="mat" id="contact">
+  <h2>Have a role in mind? Write to me</h2>
+  <a class="email" href="mailto:yashysshukla@gmail.com">yashysshukla@gmail.com</a>
+  <ul>
+    <li><a href="resume.pdf">Resume (PDF)</a></li>
+    <li><a href="https://www.linkedin.com/in/yashysshukla/">LinkedIn</a></li>
+    <li><a href="https://github.com/skillissueseverytime">GitHub</a></li>
+    <li><a href="https://leetcode.com/u/skillissues/">LeetCode</a></li>
+    <li><a href="https://codeforces.com/profile/sKILLiSSUESeVERYTIME">Codeforces</a></li>
+    <li><a href="https://www.codechef.com/users/yashysshukla">CodeChef</a></li>
+  </ul>
+</footer>
+</body>
+</html>
