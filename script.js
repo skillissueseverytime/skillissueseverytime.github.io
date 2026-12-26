@@ -4,7 +4,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 // Each question lists the resume chunks that answer it, in citation order.
 const questions = [
   { hits: ['law-app', 'law-pipeline', 'zyvox-rag'], answer: $('.answer').textContent },
-  { hits: ['chat-socket', 'chat-api', 'zyvox-backend'], answer: 'Yes. AnonChat runs on FastAPI and WebSockets with matchmaking [1], plus REST APIs for moderation [2]. At Zyvox, the appointment backend joined speech-to-text, PostgreSQL and calendars [3].' },
+  { hits: ['chat-socket', 'chat-api', 'zyvox-backend'], answer: 'Yes. AnonChat runs on FastAPI and WebSockets with matchmaking [1], plus REST APIs for moderation [2]. At Zyvox, the appointment backend joined speech-to-text, LLM routing and PostgreSQL [3].' },
   { hits: ['leetcode', 'codechef', 'codeforces'], answer: '500+ LeetCode problems solved [1], global rank 882 among 18,000+ in a CodeChef contest [2], and Pupil at peak on Codeforces [3].' },
 ];
 console.assert(questions.every(q => q.hits.every(id => document.getElementById(id))), 'A question cites a missing chunk');
