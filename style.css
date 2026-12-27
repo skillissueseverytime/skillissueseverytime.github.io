@@ -168,15 +168,14 @@ figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
 .small li { border-top: 1px solid var(--line); padding: 20px 0; display: grid; gap: 4px 40px; }
 .small a { font-size: 20px; font-weight: 600; }
 .small p { color: var(--ink-2); max-width: 40em; }
+.small img { width: 100%; max-width: 640px; height: auto; margin-top: 20px; border-radius: 8px; }
 
 /* Experience */
 .experience { background: var(--paper); }
 .experience h2 { max-width: 14em; }
 .lead { margin-top: 20px; max-width: 36em; font-size: 19px; color: var(--ink-2); }
-.route { position: relative; margin-top: 64px; display: grid; gap: 32px; }
-.route::before { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 100%; background: var(--marker); transform-origin: 0 0; }
-.route li { padding-left: 32px; }
-.route h3 { font-size: 20px; }
+.route { margin-top: 64px; display: grid; gap: 32px; }
+.route h3 { font-size: clamp(18px, 1.9vw, 30px); font-stretch: 112%; letter-spacing: -.01em; }
 .route p { margin-top: 4px; color: var(--ink-2); max-width: 18em; }
 
 /* Problem solving */
@@ -190,7 +189,7 @@ figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
 .levels { display: flex; gap: 4px; margin-top: 8px; font-size: 15px; font-variant-numeric: tabular-nums; }
 .levels li { min-width: 0; white-space: nowrap; }
 .ranks { display: grid; gap: 32px; }
-.ranks li { border-top: 2px solid var(--ink); padding-top: 16px; display: grid; gap: 4px; align-content: start; justify-items: start; }
+.ranks li { display: grid; gap: 4px; justify-items: start; }
 .ranks b { font-size: clamp(32px, 3.4vw, 48px); font-weight: 600; font-stretch: 112%; line-height: 1.15; }
 
 /* Skills, education */
@@ -212,14 +211,17 @@ footer li a { display: block; padding: 8px 0; }
   .flip { grid-template-columns: 6fr 5fr; }
   .flip .about { order: 1; }
   .small li { grid-template-columns: 1fr 2.6fr; }
+  .small img { grid-column: 2; }
   .route { grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .route::before { width: 100%; height: 12px; }
-  .route li { padding: 36px 0 0; }
-  .ranks { grid-template-columns: repeat(3, 1fr); }
+  /* Same split as the bar above, so details start where its medium part does */
+  .ranks li { grid-template-columns: 133fr 370fr; gap: 0 4px; }
+  .ranks li > * { grid-column: 2; }
+  .ranks li > b { grid-area: 1 / 1 / span 2; }
 }
 
 @media (max-width: 599px) {
   .wide { display: none; }
+  .route h3 { font-size: 28px; }
   .about dl div, .rows div { grid-template-columns: 1fr; gap: 2px; }
   .panes { gap: 8px; }
   .pane { padding: 8px; }
@@ -234,13 +236,9 @@ footer li a { display: block; padding: 8px 0; }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .hl { animation: swipe linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
-    .route::before { animation: route-y linear both; animation-timeline: view(); animation-range: entry 60% cover 55%; }
-    @media (min-width: 900px) { .route::before { animation-name: route-x; } }
   }
 }
 @keyframes swipe { from { background-size: 0 100%; } }
-@keyframes route-y { from { transform: scaleY(0); } }
-@keyframes route-x { from { transform: scaleX(0); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
