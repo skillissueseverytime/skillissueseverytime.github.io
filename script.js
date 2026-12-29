@@ -4,8 +4,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 // Each question lists the resume chunks that answer it, in citation order.
 const questions = [
   { hits: ['law-app', 'law-pipeline', 'zyvox-rag'], answer: $('.answer').textContent },
-  { hits: ['chat-socket', 'chat-api', 'zyvox-backend'], answer: 'Yes. AnonChat runs on FastAPI and WebSockets with matchmaking [1], plus REST APIs for moderation [2]. At Zyvox, the appointment backend joined speech-to-text, LLM routing and PostgreSQL [3].' },
-  { hits: ['leetcode', 'codechef', 'codeforces'], answer: '500+ LeetCode problems solved [1], global rank 882 among 18,000+ in a CodeChef contest [2], and Pupil at peak on Codeforces [3].' },
+  { hits: ['trimmer', 'ml'], answer: 'Yes. Prompt Trimmer is a fine-tuned DistilBERT that cuts prompt tokens by 51% and loses 5 points in answer score [1]. It was trained with PyTorch and Hugging Face [2].' },
+  { hits: ['leetcode', 'codechef', 'codeforces'], answer: '550+ LeetCode problems solved [1], global rank 882 among 18,000+ in a CodeChef contest [2], and Pupil at peak on Codeforces [3].' },
 ];
 console.assert(questions.every(q => q.hits.every(id => document.getElementById(id))), 'A question cites a missing chunk');
 
@@ -45,7 +45,12 @@ function layout() {
   const cut = homes.map((p, i) => at(i, a1.cx + (i % 2 ? 1 : -1) * a1.w * 0.03,
     a1.cy + (p.y - top - sh / 2) * s1 + (i - (n - 1) / 2) * gap, tilt(i) * 0.5, s1));
 
-  const s2 = Math.min(0.8, a1.w * 0.46 / cw), grouped = [];
+  // Each group has 45% of the height for its label and chunks
+  const fits = [0, 1, 2, 3].map(g => {
+    const own = homes.filter((_, i) => +chunks[i].dataset.group === g);
+    return (a1.h * 0.45 - 44 - own.length * 6) / own.reduce((sum, p) => sum + p.h, 0);
+  });
+  const s2 = Math.min(0.8, a1.w * 0.46 / cw, ...fits), grouped = [];
   for (let g = 0; g < 4; g++) {
     const cx = a1.x0 + a1.w * (g % 2 ? 0.76 : 0.24);
     let y = a1.y0 + a1.h * (g > 1 ? 0.55 : 0.1);
@@ -62,9 +67,9 @@ function layout() {
   const { hits } = questions[selected], ids = hits.map(id => chunks.findIndex(c => c.id === id));
   const a3 = area(3), space = wide ? 24 : 8;
   const total = ids.reduce((sum, i) => sum + homes[i].h, 0);
-  const s3 = Math.min(1.25, a3.w * 0.92 / cw, (a3.h - space * 2) / total);
+  const s3 = Math.min(1.25, a3.w * 0.92 / cw, (a3.h - space * (ids.length - 1)) / total);
   const found = grouped.map((g, i) => ({ ...g, x: g.x + (homes[i].x + g.x - a1.cx) * 0.1, o: wide ? 0.16 : 0 }));
-  let y = a3.cy - (total * s3 + space * 2) / 2;
+  let y = a3.cy - (total * s3 + space * (ids.length - 1)) / 2;
   for (const i of ids) {
     const h = homes[i].h * s3;
     found[i] = at(i, a3.cx + (wide ? 12 : 0), y + h / 2, 0, s3);
@@ -140,18 +145,3 @@ addEventListener('resize', setup);
 canPin.addEventListener('change', setup);
 document.fonts.ready.then(setup);
 setup();
-
-// AnonChat demo: a message sent in one pane shows up in both.
-const panes = $$('.pane');
-panes.forEach(pane => $('form', pane).addEventListener('submit', e => {
-  e.preventDefault();
-  const input = $('input', pane), text = input.value.trim();
-  if (!text) return;
-  for (const p of panes) {
-    const li = document.createElement('li');
-    li.textContent = text;
-    li.classList.toggle('mine', p === pane);
-    $('ol', p).append(li);
-  }
-  input.value = '';
-}));

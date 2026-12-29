@@ -149,19 +149,8 @@ figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
 .found q { display: block; margin-top: 12px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; }
 .hl { color: inherit; background-size: 100% 100%; align-self: start; }
 
-.panes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.pane { background: var(--mat); color: #fff; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; min-width: 0; }
-.pane + .pane { background: var(--paper); color: var(--ink); }
-.pane h4 { font-size: 14px; font-weight: 500; padding: 4px; }
-.pane ol { height: 264px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 8px 0 16px; }
-.pane li { width: fit-content; max-width: 92%; padding: 8px 12px; border-radius: 8px; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; background: var(--mat-deep); }
-.pane + .pane li { background: var(--page); }
-.pane li.mine, .pane + .pane li.mine { align-self: flex-end; background: var(--marker); color: var(--ink); }
-.pane form { display: flex; gap: 8px; }
-.pane input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; font: inherit; font-size: 16px; border: 1px solid #7b8b85; border-radius: 6px; background: #fff; color: var(--ink); }
-.pane input::placeholder { color: #5d6d67; }
-.pane button { font: inherit; font-size: 15px; font-weight: 600; padding: 0 14px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; cursor: pointer; }
-.pane button:hover { background: #000; }
+.trim p { background: var(--paper); padding: clamp(24px, 3vw, 44px); font: 400 clamp(24px, 2.4vw, 36px)/1.5 var(--paper-type); }
+.trim del { color: var(--ink-2); text-decoration-thickness: 1px; }
 
 .also { margin-top: clamp(80px, 9vw, 128px); font-size: 22px; }
 .small { margin-top: 20px; }
@@ -223,11 +212,6 @@ footer li a { display: block; padding: 8px 0; }
   .wide { display: none; }
   .route h3 { font-size: 28px; }
   .about dl div, .rows div { grid-template-columns: 1fr; gap: 2px; }
-  .panes { gap: 8px; }
-  .pane { padding: 8px; }
-  .pane form { flex-direction: column; }
-  .pane input { flex: none; }
-  .pane button { height: 44px; }
   .chunk { padding-left: 2.4em; }
   .chunk::before { right: auto; left: 6px; top: .5em; font-size: 12px; color: var(--ink); }
 }
